@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux Anniversaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Start screen: the experience only begins after this click -->
+  <div id="start-screen" aria-live="polite">
+    <div class="start-panel">
+      <p class="start-kicker">Pour toi</p>
+      <button id="start-button" type="button" aria-label="Ouvrir la surprise">
+        <span class="start-button-heart" aria-hidden="true"></span>
+        <span class="start-button-label">Ouvrir la surprise</span>
+      </button>
+      <p class="start-note">click me</p>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Ambient background particles -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDESHOW — plays first, before the text scenes
+  ════════════════════════════════════════════════════════════ -->
+  <div id="slideshow" aria-label="Diaporama">
+
+    <!-- Two photo layers crossfade between them -->
+    <div class="slide" id="slide-a"></div>
+    <div class="slide" id="slide-b"></div>
+
+    <!-- Dark cinematic vignette always above photos -->
+    <div class="slide-overlay" aria-hidden="true"></div>
+
+    <!-- Caption on top of every photo -->
+    <div id="slide-caption">
+      <div class="caption-rule"></div>
+      <p id="caption-text" class="caption-text"></p>
+      <div class="caption-rule"></div>
+    </div>
+
+    <!-- Progress dots -->
+    <div id="slide-dots" aria-hidden="true">
+      <span class="dot" data-i="0"></span>
+      <span class="dot" data-i="1"></span>
+      <span class="dot" data-i="2"></span>
+      <span class="dot" data-i="3"></span>
+      <span class="dot" data-i="4"></span>
+    </div>
+
+  </div>
+
+  <!-- Transition veil: fades to black between slideshow and text -->
+  <div id="veil" class="hidden" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       TEXT STAGE — original cinematic text scenes (unchanged)
+  ════════════════════════════════════════════════════════════ -->
+  <main id="stage" class="hidden">
+    <div id="text-block">
+      <p id="line-a" class="line serif-display"></p>
+      <p id="line-b" class="line serif-body"></p>
+    </div>
+  </main>
+
+  <!-- Gift card — UNCHANGED -->
+  <div id="card-wrap" class="hidden" aria-live="polite">
+    <div id="card">
+      <div class="card-rule"></div>
+      <p class="card-label">Bon Cadeau</p>
+      <div class="card-rule short"></div>
+      <p class="card-sub">Choisis la paire qui te ressemble&nbsp;<span class="emoji">👓</span></p>
+    </div>
+    <div id="signature">
+      <p class="sig-line">Avec élégance,</p>
+      <p class="sig-name">Jlaysscom Team</p>
+    </div>
+  </div>
+
+  <!-- Footer — UNCHANGED -->
+  <footer id="footer" class="hidden" aria-label="Crédits">
+    <span>made with Ibrahim &amp; Jlayss</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
